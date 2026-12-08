@@ -1,0 +1,368 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>매일 말씀 묵상 — 성경 읽기 & QT 노트</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@300;400;500;600;700&family=Noto+Serif+KR:wght@400;500;600;700&display=swap"
+    rel="stylesheet"
+  />
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <div class="app-shell">
+    <!-- Top Header -->
+    <header class="topbar" role="banner">
+      <div class="topbar-left">
+        <button
+          type="button"
+          id="btn-toggle-sidebar"
+          class="icon-btn mobile-only"
+          aria-label="캘린더 및 지난 기록 열기"
+          title="캘린더 및 지난 기록"
+        >
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+            <rect x="3" y="4" width="18" height="18" rx="2" ry="2"></rect>
+            <line x1="16" y1="2" x2="16" y2="6"></line>
+            <line x1="8" y1="2" x2="8" y2="6"></line>
+            <line x1="3" y1="10" x2="21" y2="10"></line>
+          </svg>
+        </button>
+        <div class="brand">
+          <span class="brand-icon" aria-hidden="true">
+            <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M2 3h6a4 4 0 0 1 4 4v14a3 3 0 0 0-3-3H2z"></path>
+              <path d="M22 3h-6a4 4 0 0 0-4 4v14a3 3 0 0 1 3-3h7z"></path>
+            </svg>
+          </span>
+          <div class="brand-text">
+            <h1 class="brand-title">매일 말씀 묵상</h1>
+            <span class="brand-sub">Daily Bible &amp; QT Journal</span>
+          </div>
+        </div>
+      </div>
+
+      <!-- Date Navigation -->
+      <nav class="date-nav" aria-label="날짜 이동">
+        <button type="button" id="btn-prev-day" class="icon-btn" aria-label="이전 날짜" title="이전 날짜">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <polyline points="15 18 9 12 15 6"></polyline>
+          </svg>
+        </button>
+        <div class="date-display-wrap">
+          <button type="button" id="btn-date-label" class="date-label" title="날짜 선택">
+            <span id="current-date-text">2026년 12월 8일 화요일</span>
+          </button>
+          <input type="date" id="date-picker-input" class="visually-hidden-date" aria-label="날짜 직접 선택" />
+        </div>
+        <button type="button" id="btn-next-day" class="icon-btn" aria-label="다음 날짜" title="다음 날짜">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <polyline points="9 18 15 12 9 6"></polyline>
+          </svg>
+        </button>
+        <button type="button" id="btn-today" class="pill-btn">오늘</button>
+      </nav>
+
+      <!-- Header Utilities -->
+      <div class="topbar-right">
+        <button type="button" id="btn-copy-header" class="ghost-btn" title="묵상 내용 복사 (카톡/셀 나눔용)">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+            <rect x="9" y="9" width="13" height="13" rx="2" ry="2"></rect>
+            <path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"></path>
+          </svg>
+          <span class="btn-label">나눔 복사</span>
+        </button>
+        <button type="button" id="btn-print" class="ghost-btn" title="인쇄 또는 PDF 저장">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+            <polyline points="6 9 6 2 18 2 18 9"></polyline>
+            <path d="M6 18H4a2 2 0 0 1-2-2v-5a2 2 0 0 1 2-2h16a2 2 0 0 1 2 2v5a2 2 0 0 1-2 2h-2"></path>
+            <rect x="6" y="14" width="12" height="8"></rect>
+          </svg>
+          <span class="btn-label">인쇄</span>
+        </button>
+        <button type="button" id="btn-theme" class="icon-btn" aria-label="테마 전환" title="밤 묵상 모드 전환">
+          <svg id="icon-moon" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"></path>
+          </svg>
+          <svg id="icon-sun" class="hidden" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+            <circle cx="12" cy="12" r="5"></circle>
+            <line x1="12" y1="1" x2="12" y2="3"></line>
+            <line x1="12" y1="21" x2="12" y2="23"></line>
+            <line x1="4.22" y1="4.22" x2="5.64" y2="5.64"></line>
+            <line x1="18.36" y1="18.36" x2="19.78" y2="19.78"></line>
+            <line x1="1" y1="12" x2="3" y2="12"></line>
+            <line x1="21" y1="12" x2="23" y2="12"></line>
+            <line x1="4.22" y1="19.78" x2="5.64" y2="18.36"></line>
+            <line x1="18.36" y1="5.64" x2="19.78" y2="4.22"></line>
+          </svg>
+        </button>
+      </div>
+    </header>
+
+    <!-- Mobile Backdrop -->
+    <div id="sidebar-backdrop" class="sidebar-backdrop hidden" aria-hidden="true"></div>
+
+    <!-- Main Layout -->
+    <div class="workspace">
+      <!-- Left Sidebar: Calendar, Stats, Past Records -->
+      <aside id="sidebar" class="sidebar" aria-label="묵상 달력 및 기록 목록">
+        <div class="sidebar-mobile-header mobile-only">
+          <span>묵상 달력 &amp; 지난 기록</span>
+          <button type="button" id="btn-close-sidebar" class="icon-btn" aria-label="닫기">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <line x1="18" y1="6" x2="6" y2="18"></line>
+              <line x1="6" y1="6" x2="18" y2="18"></line>
+            </svg>
+          </button>
+        </div>
+
+        <!-- Monthly Calendar Card -->
+        <section class="side-card calendar-card">
+          <div class="calendar-header">
+            <button type="button" id="btn-cal-prev" class="icon-btn small" aria-label="이전 달">
+              <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <polyline points="15 18 9 12 15 6"></polyline>
+              </svg>
+            </button>
+            <h2 id="calendar-month-label" class="calendar-month-label">2026년 12월</h2>
+            <button type="button" id="btn-cal-next" class="icon-btn small" aria-label="다음 달">
+              <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <polyline points="9 18 15 12 9 6"></polyline>
+              </svg>
+            </button>
+          </div>
+          <div class="calendar-weekdays" aria-hidden="true">
+            <span>일</span><span>월</span><span>화</span><span>수</span><span>목</span><span>금</span><span>토</span>
+          </div>
+          <div id="calendar-grid" class="calendar-grid" role="grid"></div>
+        </section>
+
+        <!-- Stats -->
+        <section class="stats-grid" aria-label="묵상 통계">
+          <div class="stat-box">
+            <span class="stat-value" id="stat-streak">0일</span>
+            <span class="stat-label">연속 묵상</span>
+          </div>
+          <div class="stat-box">
+            <span class="stat-value" id="stat-month">0일</span>
+            <span class="stat-label">이번 달</span>
+          </div>
+          <div class="stat-box">
+            <span class="stat-value" id="stat-total">0편</span>
+            <span class="stat-label">누적 기록</span>
+          </div>
+        </section>
+
+        <!-- Archive Search & List -->
+        <section class="side-card history-card">
+          <div class="history-header">
+            <h2 class="side-title">지난 묵상 기록</h2>
+          </div>
+          <div class="search-box">
+            <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <circle cx="11" cy="11" r="8"></circle>
+              <line x1="21" y1="21" x2="16.65" y2="16.65"></line>
+            </svg>
+            <input
+              type="search"
+              id="history-search"
+              placeholder="주제, 본문, 기도 검색..."
+              aria-label="지난 묵상 검색"
+            />
+          </div>
+          <div id="history-list" class="history-list"></div>
+        </section>
+
+        <!-- Backup / Restore -->
+        <div class="backup-bar">
+          <button type="button" id="btn-export-json" class="text-btn">백업 내보내기</button>
+          <span class="dot-sep" aria-hidden="true">·</span>
+          <button type="button" id="btn-import-json" class="text-btn">백업 불러오기</button>
+          <input type="file" id="input-import-file" accept="application/json" class="hidden" />
+        </div>
+      </aside>
+
+      <!-- Main Content: Scripture Reader + 4 QT Sections -->
+      <main class="main-canvas" role="main">
+        <!-- Print-Only Title Header -->
+        <div class="print-header">
+          <h1>매일 말씀 묵상</h1>
+          <p id="print-date-line"></p>
+        </div>
+
+        <!-- Scripture Reading Card -->
+        <section class="card scripture-card" aria-labelledby="scripture-heading">
+          <div class="scripture-top">
+            <div class="scripture-title-group">
+              <span class="badge-soft">오늘의 말씀 읽기</span>
+              <h2 id="scripture-heading" class="sr-only">성경 본문 읽기</h2>
+              <input
+                type="text"
+                id="field-scripture-ref"
+                class="scripture-ref-input"
+                placeholder="성경 구절 (예: 시편 23:1-6)"
+                aria-label="성경 구절"
+              />
+            </div>
+            <div class="scripture-tools">
+              <button type="button" id="btn-font-dec" class="chip-btn" title="글자 작게" aria-label="성경 글자 작게">가-</button>
+              <button type="button" id="btn-font-inc" class="chip-btn" title="글자 크게" aria-label="성경 글자 크게">가+</button>
+              <button type="button" id="btn-passage-picker" class="chip-btn accent">
+                추천 말씀
+              </button>
+              <button type="button" id="btn-toggle-edit-passage" class="chip-btn">
+                직접 입력
+              </button>
+            </div>
+          </div>
+
+          <!-- Formatted Reading View -->
+          <div id="passage-reader-view" class="passage-reader">
+            <div id="passage-verses" class="passage-verses"></div>
+            <div class="passage-footer-hint">
+              <span>구절을 클릭하면 아래 <strong>주요내용</strong>에 인용문으로 추가됩니다.</span>
+              <button type="button" id="btn-apply-suggested-topic" class="inline-link-btn hidden">
+                추천 주제로 채우기
+              </button>
+            </div>
+          </div>
+
+          <!-- Custom Passage Edit View -->
+          <div id="passage-editor-view" class="passage-editor hidden">
+            <textarea
+              id="field-scripture-text"
+              class="passage-textarea"
+              rows="5"
+              placeholder="읽으신 성경 본문을 직접 입력하거나 붙여넣어 주세요. (줄바꿈으로 절을 구분할 수 있습니다)"
+              aria-label="성경 본문 직접 입력"
+            ></textarea>
+            <div class="passage-editor-actions">
+              <button type="button" id="btn-load-today-default" class="text-btn">오늘의 추천 말씀 불러오기</button>
+              <button type="button" id="btn-done-edit-passage" class="chip-btn accent">읽기 모드로 보기</button>
+            </div>
+          </div>
+        </section>
+
+        <!-- QT Recording Form (4 Core Sections) -->
+        <form id="qt-form" class="qt-sections" autocomplete="off">
+          <!-- 01. 오늘 말씀 주제 -->
+          <section class="card qt-card qt-card-topic" aria-labelledby="label-topic">
+            <div class="qt-card-header">
+              <span class="section-num">01</span>
+              <div class="section-meta">
+                <label id="label-topic" for="field-topic" class="section-title">오늘 말씀 주제</label>
+                <p class="section-guide">오늘 주신 말씀을 한 문장이나 핵심 제목으로 정리해보세요.</p>
+              </div>
+            </div>
+            <input
+              type="text"
+              id="field-topic"
+              class="topic-input"
+              placeholder="예: 여호와가 나의 목자시니 부족함이 없는 삶"
+            />
+          </section>
+
+          <!-- 02. 주요내용 -->
+          <section class="card qt-card qt-card-summary" aria-labelledby="label-summary">
+            <div class="qt-card-header">
+              <span class="section-num">02</span>
+              <div class="section-meta">
+                <label id="label-summary" for="field-summary" class="section-title">주요내용</label>
+                <p class="section-guide">본문에서 하나님은 어떤 분이시며, 마음에 와닿은 구절과 핵심 메시지는 무엇인가요?</p>
+              </div>
+              <span class="char-count" id="count-summary">0자</span>
+            </div>
+            <textarea
+              id="field-summary"
+              class="qt-textarea"
+              rows="5"
+              placeholder="오늘 본문의 흐름, 인상 깊은 구절, 하나님에 대한 발견을 자유롭게 적어보세요..."
+            ></textarea>
+          </section>
+
+          <!-- 03. 나의 적용 -->
+          <section class="card qt-card qt-card-application" aria-labelledby="label-application">
+            <div class="qt-card-header">
+              <span class="section-num">03</span>
+              <div class="section-meta">
+                <label id="label-application" for="field-application" class="section-title">나의 적용</label>
+                <p class="section-guide">이 말씀을 오늘 나의 삶, 관계, 말과 행동에 어떻게 구체적으로 실천할까요?</p>
+              </div>
+              <span class="char-count" id="count-application">0자</span>
+            </div>
+            <textarea
+              id="field-application"
+              class="qt-textarea"
+              rows="5"
+              placeholder="오늘 하루 구체적으로 순종하고 실천할 작은 결단을 적어보세요..."
+            ></textarea>
+          </section>
+
+          <!-- 04. 기도하는 내용 -->
+          <section class="card qt-card qt-card-prayer" aria-labelledby="label-prayer">
+            <div class="qt-card-header">
+              <span class="section-num">04</span>
+              <div class="section-meta">
+                <label id="label-prayer" for="field-prayer" class="section-title">기도하는 내용</label>
+                <p class="section-guide">말씀을 붙들고 하나님께 올려드리는 감사, 회개, 간구의 기도를 적어보세요.</p>
+              </div>
+              <span class="char-count" id="count-prayer">0자</span>
+            </div>
+            <textarea
+              id="field-prayer"
+              class="qt-textarea"
+              rows="5"
+              placeholder="사랑하는 하나님, 오늘 주신 말씀을 따라..."
+            ></textarea>
+          </section>
+
+          <!-- Form Action Footer -->
+          <div class="action-bar">
+            <div class="save-status" id="save-status" role="status" aria-live="polite">
+              <span class="status-dot"></span>
+              <span id="save-status-text">오늘의 묵상을 시작해보세요</span>
+            </div>
+            <div class="action-buttons">
+              <button type="button" id="btn-clear-entry" class="danger-ghost-btn">기록 비우기</button>
+              <button type="button" id="btn-copy-footer" class="secondary-btn">나눔 복사</button>
+              <button type="submit" id="btn-save" class="primary-btn">묵상 저장</button>
+            </div>
+          </div>
+        </form>
+      </main>
+    </div>
+  </div>
+
+  <!-- Passage Picker Modal -->
+  <div id="passage-modal" class="modal hidden" role="dialog" aria-modal="true" aria-labelledby="modal-title">
+    <div class="modal-backdrop" id="modal-backdrop"></div>
+    <div class="modal-panel">
+      <div class="modal-header">
+        <div>
+          <h2 id="modal-title" class="modal-title">추천 성경 말씀 선택</h2>
+          <p class="modal-subtitle">원하는 본문을 선택해 오늘의 묵상 말씀으로 불러올 수 있습니다.</p>
+        </div>
+        <button type="button" id="btn-close-modal" class="icon-btn" aria-label="닫기">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <line x1="18" y1="6" x2="6" y2="18"></line>
+            <line x1="6" y1="6" x2="18" y2="18"></line>
+          </svg>
+        </button>
+      </div>
+      <div class="modal-search-wrap">
+        <input type="search" id="passage-search" placeholder="성경 책 이름이나 주제로 찾기 (예: 시편, 평안, 사랑)..." />
+      </div>
+      <div id="passage-list" class="passage-list"></div>
+    </div>
+  </div>
+
+  <!-- Toast Notification -->
+  <div id="toast" class="toast" role="status" aria-live="polite"></div>
+
+  <script src="passages.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>
